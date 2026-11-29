@@ -10,11 +10,24 @@ export default withMermaid(defineConfig({
     logo: '/logo.png',
     nav: [
       { text: 'Home', link: '/' },
+      { text: 'Platform', link: '/platform/README' },
       { text: 'Guide', link: '/guides/deployment' },
       { text: 'Architecture', link: '/architecture/overview' }
     ],
 
     sidebar: [
+      {
+        text: 'Engine & Board Platform',
+        items: [
+          { text: 'Platform Index', link: '/platform/README' },
+          { text: 'Engine Bytes: Pinning & Refresh', link: '/platform/engine-bytes' },
+          { text: 'Board Catalog', link: '/platform/board-catalog' },
+          { text: 'Verification Status', link: '/platform/verification' },
+          { text: 'Performance & Benchmarks', link: '/platform/performance' },
+          { text: 'Developer Guide', link: '/platform/developer-guide' },
+          { text: 'Known Gaps & Limitations', link: '/platform/known-gaps' },
+        ]
+      },
       {
         text: 'Getting Started',
         items: [
