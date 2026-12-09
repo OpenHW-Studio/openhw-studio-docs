@@ -23,9 +23,11 @@ Before touching the server, we must configure GitHub to communicate securely wit
 2. Click **New repository secret** and add the following two secrets:
    * **Name:** `DOCKER_USERNAME` | **Secret:** Your Docker Hub username
    * **Name:** `DOCKER_PASSWORD` | **Secret:** Your Docker Hub password
-3. **Only in Frontend Repo:** Add one more secret:
+3. **Only in Frontend Repo:** Add secrets:
    * **Name:** `VITE_ADMIN_EMAILS` | **Secret:** `9661346164h@gmail.com,anotheradmin@gmail.com`
      *(You can add multiple emails by separating them with commas)*
+   * *(Optional)* **Name:** `VITE_EXAMPLES_BASE_URL` | **Secret:** `/api/examples`
+     *(Leave empty or set to `/api/examples` — do not set to `/examples`)*
 
 ### 3. Generate a GitHub Token (For your Backend `.env`)
 1. Click your profile picture (top right) > **Settings** > **Developer settings** > **Personal access tokens** > **Tokens (classic)**.
@@ -118,6 +120,14 @@ You are now inside `/opt/openhw/backend`. Let's create the environment file.
    GITHUB_OWNER=OpenHW-Studio
    GITHUB_REPO_FRONTEND=OpenHW-studio-frontend
    GITHUB_REPO_BACKEND=openhw-studio-backend
+
+   # EMAIL / SMTP (OTP Verification)
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_EMAIL=openhwservice@gmail.com
+   SMTP_PASSWORD=your_16_char_google_app_password
+   FROM_NAME=OpenHW Studio
+   FROM_EMAIL=openhwservice@gmail.com
    ```
 3. Save and exit (`Ctrl+O`, `Enter`, `Ctrl+X`).
 

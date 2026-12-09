@@ -10,11 +10,24 @@ export default withMermaid(defineConfig({
     logo: '/logo.png',
     nav: [
       { text: 'Home', link: '/' },
+      { text: 'Platform', link: '/platform/README' },
       { text: 'Guide', link: '/guides/deployment' },
       { text: 'Architecture', link: '/architecture/overview' }
     ],
 
     sidebar: [
+      {
+        text: 'Engine & Board Platform',
+        items: [
+          { text: 'Platform Index', link: '/platform/README' },
+          { text: 'Engine Bytes: Pinning & Refresh', link: '/platform/engine-bytes' },
+          { text: 'Board Catalog', link: '/platform/board-catalog' },
+          { text: 'Verification Status', link: '/platform/verification' },
+          { text: 'Performance & Benchmarks', link: '/platform/performance' },
+          { text: 'Developer Guide', link: '/platform/developer-guide' },
+          { text: 'Known Gaps & Limitations', link: '/platform/known-gaps' },
+        ]
+      },
       {
         text: 'Getting Started',
         items: [
@@ -47,6 +60,7 @@ export default withMermaid(defineConfig({
           { text: 'STM32 Architecture', link: '/architecture/stm32' },
           { text: 'Universal Grid Migration', link: '/architecture/universal_1x_grid_migration' },
           { text: 'Implementation Plan', link: '/architecture/implementation_plan' },
+          { text: 'TS vs WASM Components', link: '/architecture/ts-vs-wasm-components' },
           { text: 'ESP and STM32 Overview', link: '/esp and stm32' },
           { text: 'Display Worker', link: '/display worker' },
         ]
