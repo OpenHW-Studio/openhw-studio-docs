@@ -1,5 +1,17 @@
 # Compilation Caching Architecture
 
+> **Reconciliation note (2026-12-10):** the "ESP32 / STM32 → Backend Server
+> Cache Check" branch in the diagram below is superseded. All 16 browser
+> FQBNs — including `esp32:esp32:*`, `GenF1 BLUEPILL_F103C8`,
+> `Nucleo_64 NUCLEO_F411RE` and (16th) `Disco DISCO_F407VG` — compile
+> in-browser via packed core/library packs
+> ([Browser compilation](../guides/browser-compile.md)); the backend cache
+> path remains only as the fallback for unpacked FQBNs/libraries. Cache-key
+> and lifecycle mechanics for the browser packs are governed by the
+> wasm-compiler manifests (`sha256`/`bytes`/`flagsHash` per pack), not by
+> the server cache described below. TODO verify cache TTL/eviction numbers
+> against `src/compile/` if quoting them.
+
 This document describes the design, caching mechanisms, and automatic storage lifecycle management implemented across the OpenHW Studio compilation pipeline to achieve near-instant (sub-second) simulation starts.
 
 ---

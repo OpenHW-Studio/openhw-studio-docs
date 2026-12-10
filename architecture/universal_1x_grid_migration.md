@@ -1,5 +1,12 @@
 # Universal 1x Grid Migration Strategy (Option A)
 
+> **Status (2026-12-10): not migrated.** The simulator's default snap grid
+> is still 15px (`src/pages/simulationpage/utils/snappingUtils.js`) and the
+> Component Lab grid is `GRID_SIZE = 15`; the Component Creator's Bounds/Pins
+> editing snaps at 24px (see [Component Creator](../guides/component-creator.md)).
+> Treat the roadmap below as a future plan, not current state. TODO verify:
+> whether any per-component 1x (10px) manifests have landed.
+
 ## Background & Rationale
 Currently, OpenHW Studio operates on a **1.5x scaled grid** (15px pin spacing) relative to upstream Wokwi element definitions, which operate on a **1x native grid** (10px pin spacing). While the 1.5x scale provides larger touch targets and clearer visual ergonomics in the browser UI, it introduces complexity when importing third-party Wokwi projects (`diagram.json`), requiring dynamic 1.5x coordinate and waypoint scaling during import to prevent component overlap.
 

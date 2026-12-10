@@ -1,5 +1,10 @@
 ﻿# Grading Engine Status & Architecture
 
+> Historical status page (May 13, 2026; flagged 2026-12-10). "v3.9" labels
+> and drift/event-count figures below are the record at writing; the
+> worker has since moved to sim-time capture. Cross-check against the
+> current `grading-engine.worker.ts` before citing status.
+
 **Version**: v3.9 (Dynamic Loader + Enhanced Telemetry)  
 **Date**: May 13, 2026  
 **Status**: [OK] **STABLE & VERIFIED**

@@ -29,6 +29,15 @@ export default withMermaid(defineConfig({
         ]
       },
       {
+        text: 'AI Agent & Custom Components',
+        items: [
+          { text: 'Component Creator', link: '/guides/component-creator' },
+          { text: 'AI Agent, MCP Relay & Tools', link: '/guides/ai-agent' },
+          { text: 'Browser Compilation (16 FQBNs)', link: '/guides/browser-compile' },
+          { text: 'Console & Panels', link: '/guides/console-and-panels' },
+        ]
+      },
+      {
         text: 'Getting Started',
         items: [
           { text: 'Deployment Guide', link: '/guides/deployment' },

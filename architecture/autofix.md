@@ -79,14 +79,17 @@ By offloading the graph traversal and pattern matching to WASM:
 - **Deeper Search**: The engine can simulate "what-if" scenarios for multiple fix combinations before presenting the best one.
 
 ## Implementation Details
-- **WASM Source**: `openhw-studio-autofix-engine/assembly/index.ts`
 - **Frontend Bridge**: `OpenHW-studio-frontend/src/worker/autofix.worker.ts`
+  (shipped; WASM artefacts in `src/wasm/autofix_rust.*` / `autofix.wasm`,
+  panel in `src/components/AutofixPreviewPanel.jsx`). The earlier
+  `openhw-studio-autofix-engine/assembly/index.ts` source path was not found
+  in the current workspace layout — TODO verify the Rust source repo.
 - **Ghost Rendering**: Custom `isGhost` prop in `SimulatorPage.jsx` components.
 
 ## Multi-Environment Support (CLI/MCP)
-The engine is designed to be environment-agnostic. While currently integrated via a Web Worker in the browser, it can be deployed to:
-- **CLI**: A Node.js wrapper can instantiate the 'release.wasm' directly to provide command-line circuit repair.
-- **MCP**: An AI Model Context Protocol server can use the engine to suggest fixes directly to an AI agent during a coding/design session.
-- **CI/CD**: Automated pull-request checks can use the WASM core to flag unfixable violations or suggest repairs before merging.
+The engine is designed to be environment-agnostic. It is integrated via a Web Worker in the browser. The following are design intent, **not verified as shipped** in this pass (TODO verify before citing):
+- **CLI**: A Node.js wrapper could instantiate the 'release.wasm' directly to provide command-line circuit repair.
+- **MCP**: An AI Model Context Protocol server could use the engine to suggest fixes directly to an AI agent during a coding/design session. (The shipped AI Agent tools in `src/agent/` do not include an autofix tool — see [AI Agent & MCP](../guides/ai-agent.md).)
+- **CI/CD**: Automated pull-request checks could use the WASM core to flag unfixable violations or suggest repairs before merging.
 
 

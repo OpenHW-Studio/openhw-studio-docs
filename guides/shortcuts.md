@@ -1,5 +1,10 @@
 # OpenHW Studio - Keyboard Shortcuts
 
+> Source of truth: `OpenHW-studio-frontend/src/pages/simulationpage/hooks/useSimulatorShortcuts.js`
+> (spot-checked 2026-12-10: F5/⌘+Enter run-stop, Alt+C/E/S/F/T/H/V/P/I and
+> zoom keys match). If a shortcut below disagrees with that hook, the hook
+> wins.
+
 This document lists all the global keyboard shortcuts integrated into the simulator.
 
 ## General

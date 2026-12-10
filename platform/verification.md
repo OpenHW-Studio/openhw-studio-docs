@@ -1,8 +1,19 @@
 # Verification status
 
 This is an **honest summary** of `OpenHW-studio-frontend/matrix.md` and the
-e2e specs as of **2026-11-29**. Counts are the last counts recorded in those
-sources; they are not a live test run. Infra flakes are reported, not hidden.
+e2e specs as of **2026-11-29**, reconciled **2026-12-10**. Counts are the
+last counts recorded in those sources; they are not a live test run. Infra
+flakes are reported, not hidden.
+
+> **Supersession note (2026-12-10):** the `ESP32 (esp32-emu)` row below is a
+> pre-retirement record. The `esp32-emu` SAB engine, its runner
+> (`esp32-runner.ts`) and camera/I2S pumps were deleted; **all** ESP32 board
+> types now route to `Esp32ScRunner` (esp32sim) in `execute.ts`, including
+> ESP32-CAM via the `ai-thinker-cam` preset + kind-7 host still. Treat every
+> esp32-emu-specific claim (HC-SR04/IR/servo `PARTIAL` via
+> `pollGpioChanges()`, NeoPixel one-word-per-`show()`, CAM LAN flake
+> signatures) as dated history of the retired engine, not current status.
+> TODO verify: re-run counts for the esp32sim CAM/gateway cells.
 
 [Back to the platform index](./README.md).
 
@@ -62,7 +73,7 @@ quoting these numbers as current.
 | Real-time analogue | Only the Pi/Pyodide lane has the deterministic MNA solver; its traces are virtual-time numerical samples, not measured waveforms. Other lanes have resistor/capacitor level models, not SPICE |
 | esp32sim host radios on chips | S3/C3/C6 WiFi and BLE are proven in the owner clone's evidence, but the **frontend** host cells are `test.skip` |
 | Pico RV32 ILI9341 | Real large-SPI-frame stall, skipped with exact reason |
-| ESP32 pulse widths | HC-SR04 / IR decode / servo input are `PARTIAL` until the engine exposes per-edge timestamps |
+| ESP32 pulse widths | HC-SR04 / IR decode / servo input on esp32sim are `PARTIAL`/skipped until the bridge gains an RMT/one-wire (or per-edge timestamp) capture export — registry limit `no-onewire-rmt-bridge` |
 | sbc-emu breadth | 121 of 141 component manifests are explicit skips; PWM, 1-Wire, logic solving and nested boards are unavailable |
 | unkernel breadth | Only GPIO is bridged to host models; the other four chardev hooks use defaults. No DT, VC4, RPi OS numbering or IRQ edges |
 | A guest's own "OK" | Never sufficient on its own; every `FULL` needs an outside observation |

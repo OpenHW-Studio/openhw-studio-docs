@@ -1,5 +1,14 @@
 # Implementation Plan - Isolated Compilation, Weighted Queue & Library Manager
 
+> **Status (2026-12-10): blueprint implemented in part.** The backend pieces
+> (weighted queue, isolated workspaces, library pools) exist in
+> `openhw-studio-backend`, but compilation now has a second, in-browser path
+> for 16 FQBNs with packed libraries (see
+> [Browser compilation](../guides/browser-compile.md)) — for those boards the
+> backend isolation/queue machinery is bypassed entirely. Treat the
+> "currently executes without concurrency limits" problem statement as
+> historical.
+
 This document defines the architectural blueprint and implementation plan for upgrading the OpenHW Studio compiler backend. The goal is to establish a robust, crash-proof compilation engine supporting isolated library versioning, a weighted concurrency queue for a 4 vCPU / 8 GB RAM server (reserving 3 GB for system services), a 1 GB partitioned library storage manager, and unified MicroPython/CircuitPython filesystem bundling.
 
 ## Problem Statement & Background
@@ -43,7 +52,7 @@ The 1 GB disk allocation is split into two distinct pools, each internally parti
 
 ### Documentation Repository (`openhw-studio-docs`)
 
-#### [MODIFY] [compiler-backend.md](file:///c:/Users/Danish/Documents/simulator/openhw-studio-docs/architecture/compiler-backend.md)
+#### [MODIFY] [compiler-backend.md](./compiler-backend.md)
 Update the existing architectural documentation to reflect the upgraded backend design with exhaustive, inch-by-inch explanations.
 *   Add comprehensive sections detailing the **Isolated Compilation Pipeline** using per-board `library.txt` symlinking and runtime differentiation.
 *   Document the **Weighted Concurrency Queue** point system (700 pts max), worker limits, deduplication locking, and 30-second timeout rules for the 4 vCPU / 8 GB RAM VM (reserving 3 GB for system services).

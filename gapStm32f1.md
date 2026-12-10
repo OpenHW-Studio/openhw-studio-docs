@@ -1,5 +1,11 @@
 # gapStm32f1.md — stm32f1-emu@3.2.0 integration gaps (owner fills in)
 
+> **Reconciliation note (2026-12-10):** package version in the frontend is
+> now `stm32f1-emu@3.3.0` with a matched glue+wasm pin (repo-side
+> `check:engine-bytes` OK). The earlier "F1 DHT22 RED" was the stale npm
+> engine build, not an engine gap — with the matched pin the cell is green
+> (24.00/50.00 exact, 8/8). Probe notes below are the 2026-10-02/03 record.
+
 Probed 2026-10-02: `stm32f1-emu@3.2.0` (`STM32F1` facade, `pkg/stm32f1.js` + `.d.ts`).
 Verified live: 2× `STM32F1.create()` isolated, `execute/step/uartRx/uartOutput/
 usart1.send/gpio.pin().read/setInput/on/readInput` all work.

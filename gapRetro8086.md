@@ -1,5 +1,12 @@
 # gapRetro8086.md — 8086emu@1.5.1 integration gaps (owner fills in)
 
+> **Reconciliation note (2026-12-10):** still `8086emu@1.5.1`
+> (`retro-runner.ts`, byte-equal npm/vendor copies per
+> [Engine bytes](./platform/engine-bytes.md)). No routing change since this
+> probe; PIC/DMA-beyond-polling and rv32 end-to-end items below remain as
+> recorded. TODO verify: the open package-gap checkboxes (6502/Z80/rv32
+> `cycles()`, 6-board soak) — not re-probed in this pass.
+
 Probed 2026-10-03: `8086emu@1.5.1` (wasm-bindgen `Emulator` class, single
 `multi_cpu_emu_bg.wasm` ~575K, zero-dep). Verified live in Node:
 6/6 ISAs construct (`8086/8085/8051/6502/Z80/rv32`), hello programs

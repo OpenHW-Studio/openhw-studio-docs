@@ -33,12 +33,19 @@ Use the sidebar navigation to explore the different technologies powering OpenHW
 
 OpenHW Studio heavily relies on the following incredible open-source projects for core functionality. We gratefully acknowledge their contributions to the open-source hardware and emulation ecosystem.
 
-### ESP Emulator
-**Repository:** [https://github.com/espressif/esp-emulator](https://github.com/espressif/esp-emulator)
+### ESP32-Sim (esp32sim, owner engine)
 
-**Description:** Used as the ESP32/ESP-C3/ESP-C6/ESP32-P4 emulation backend for supported ESP-based microcontrollers within OpenHW Studio. This project provides the essential hardware-level CPU and peripheral emulation required for running ESP-IDF and Arduino-ESP32 firmwares.
+**Description:** Correction (2026-12-10): ESP32/ESP32-S3/C3/C6 emulation in
+OpenHW Studio is provided by the owner **esp32sim** bridge WASM
+(`src/engines/esp32sim/esp32sim-bridge.wasm`, runner `esp32sc-runner.ts`),
+not Espressif's esp-emulator and not the retired legacy `esp32-emu` SAB
+engine. It executes merged Arduino-ESP32 flash images in the browser
+worker. See [Board catalog](../platform/board-catalog.md).
 
-### Renode
-**Repository:** [https://github.com/renode/renode](https://github.com/renode/renode)
+### Renode — NOT used
 
-**Description:** Used as the simulation backend for STM32-based microcontrollers. Renode provides extensive hardware-level emulation, allowing us to accurately simulate Cortex-M processors and intricate peripherals for STM32 targets.
+**Description:** Correction (2026-12-10): Renode is **not** the STM32
+simulation backend and never shipped in that role. STM32F1/F4 boards run on
+the owner `stm32f1-emu` / `stm32f4-emu` WASM engines in browser workers.
+The earlier Renode plan is stubbed in
+[STM32 Architecture](../architecture/stm32.md).

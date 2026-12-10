@@ -11,7 +11,7 @@ The OpenHW Studio platform is built upon a foundation of excellent open-source l
 | Project | License | Official Repository |
 |---|---|---|
 | **avr8js** | MIT | [wokwi/avr8js](https://github.com/wokwi/avr8js) |
-| **rp2040js** | MIT | [wokwi/rp2040js](https://github.com/wokwi/rp2040js) |
+| **pico-emu** (owner engine; replaces earlier rp2040js credit) | see `src/engines/pico-emu/PROVENANCE.md` | Repo-pinned WASM bytes in frontend |
 | **React** | MIT | [facebook/react](https://github.com/facebook/react) |
 | **Vite** | MIT | [vitejs/vite](https://github.com/vitejs/vite) |
 | **VitePress** | MIT | [vuejs/vitepress](https://github.com/vuejs/vitepress) |

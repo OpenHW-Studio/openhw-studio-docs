@@ -1,5 +1,17 @@
 # [BOARD] OpenHW-Studio: Compiler Backend Architecture
 
+> **Reconciliation note (2026-12-10):** the backend compiler described here
+> (`openhw-studio-backend`, Express + `resourceManager.js` weighted queue)
+> still exists, but it is no longer the only compile path: 16 FQBNs compile
+> **in the browser** first (see [Browser compilation](../guides/browser-compile.md)),
+> with this backend as fallback. Simulations no longer run as backend QEMU/
+> Renode processes drawing from the unified points pool — board engines run
+> in browser workers (esp32sim / pico-emu / stm32f1-emu / stm32f4-emu /
+> 8086emu), so §1's "Simulations (~1.5 Cores): QEMU and Renode" sizing and
+> §4's VM timeouts are superseded. Point costs/timeouts below are the
+> backend's configuration at writing; TODO verify against
+> `data/calibrated_budget.json` if you rely on exact numbers.
+
 > **Role:** Orchestrates the high-performance, isolated compilation of Arduino C++ sketches into machine-level `.hex`/`.uf2` binaries, manages virtual filesystem bundling for MicroPython/CircuitPython, and operates a robust, weighted concurrency queue with a 1 GB partitioned library storage manager.
 
 ---

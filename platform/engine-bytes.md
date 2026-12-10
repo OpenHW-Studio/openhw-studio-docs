@@ -53,17 +53,30 @@ exits non-zero **only** when the repo side is broken. Options: `--json`,
 `--verbose`, `--repo-only` (the CI form). The engine list and paths are data at
 the top of the script, so adding an engine is one entry.
 
-## Engine byte ledger (measured 2026-10-20 to 2026-11-29)
+## Engine byte ledger (measured 2026-10-20 to 2026-11-29; reconciled 2026-12-10)
 
 Hashes are abbreviated (md5 unless SHA-256 is stated). The owner column is a
 **snapshot**: re-run the tool before trusting it.
+
+> **2026-12-10 reconciliation** (`check-engine-bytes --repo-only`, repo side
+> OK, 27 pinned files): the `esp32-emu` row below is **removed** — that
+> engine was retired and its SAB pair, `esp_engine_wasm.wasm` and npm dep
+> deleted; every ESP32 board runs `esp32sim`. Re-measured md5s superseding
+> the November values in the table: `pico-emu` glue `280ab74a` + wasm
+> `c7a1d866` (closed-form fused-loop JIT build); `esp32sim` bridge
+> `3482123e`, mask ROMs classic `7e333256` / S3 `a434a588` / C3 `e065169f` /
+> C6 `840380b5`; `stm32f1-emu` wasm `42220537` (glue/facades unchanged);
+> `stm32f4-emu` glue `de9e63ea` + wasm `8c964d5a` + facades
+> `5c11a5ce`/`1f36d0ed`; `nrf52833-periph-wasm` glue `5ba8007f` + wasm
+> `ec355ec4`; `sbc-emu` wasm `04464be4`, snapshot `843fa327`, SD `b27edc04`
+> (md5). `src/engines/esp32-emu/` now contains only a `README.md` tombstone.
 
 | Engine / families | Pinned bytes (repo) | Owner state at last check | Verdict / note |
 | --- | --- | --- | --- |
 | `avr8js` (Uno, Nano, Mega, ATtiny85) | `node_modules/avr8js` 0.21.0, locked by `package-lock.json` | — | `N/A (no owner)` — pure JS, the package *is* the engine |
 | `pico-emu` (Pico, Pico 2, W variants, ETH) | `src/engines/pico-emu/` glue `74392172` + wasm `c29ee528` | Same pair | `SAME` (2026-11-28, RV32 SIO GPIO map fix). One matched `./build_wasm.sh` run copied to all mirrors; owner `ctest` 509/509 |
 | Pico OpenHW fork | `public/wasm/picoemu-fork.wasm.wasm` `863559a3` | — | `N/A (no owner)` — deliberately not the owner bytes |
-| `esp32-emu` (ESP32, ESP32-CAM) | `src/engines/esp32-emu/dist/sab/` proxy `3c5c1866` + worker `4afe24dd`; engine wasm `d6d17d79` + ROM `445981c7` | No `dist/`; engine wasm `d1c08b41` | `NOT BUILT` for the SAB pair (keep the repo snapshot); `DIFFERENT` for the wasm — the repo copy carries OpenHW patches on purpose |
+| ~~`esp32-emu` (ESP32, ESP32-CAM)~~ **RETIRED 2026-12-10** | Deleted: `src/engines/esp32-emu/dist/sab/` + `public/wasm/esp_engine_wasm.wasm` removed; only `src/engines/esp32-emu/README.md` remains | — | All ESP32 boards route to `esp32sim` (`execute.ts` → `Esp32ScRunner`); the check tool's esp32-emu entries were removed with the engine. November hashes (`3c5c1866`/`4afe24dd`/`d6d17d79`) are history only |
 | `esp32sim` (`openhw-esp32sc`, S3/C3/C6) | bridge wasm md5 `8b65797d`, SHA-256 `c4a02c870cfab4e37686cd42989d10d249c532911f52405bdf4a9604a0043a67`, copied to `src/engines/esp32sim/`, `public/vendor/board-engines/esp32sim/`, `public/wasm/`; mask ROMs in `public/firmware/`: classic `920b7063`, S3 `c0ce0f33`, C3 `19ac22e0`, C6 `788e1d38` | Byte-identical clone build | `SAME` — one ABI for GPIO/I2C/SPI/PWM/ADC/I2S; clocks 240 MHz (classic/S3) or 160 MHz (C3/C6); gateway frame relay is opt-in and off by default |
 | `stm32f1-emu` (Blue Pill, Maple, Nucleo, GD32) | `src/engines/stm32f1-emu/pkg/` glue `43c24f16` + wasm `641abe52` + facades `091a0746`/`f2cff22c` | Same matched pair | `SAME` — refreshed 2026-11-29; glue last changed at owner `1e2658b`, wasm rebuilt with it at `6f22bd7` |
 | `stm32f4-emu` (F4 family: F401/407/411/429/F4 boards) | `src/engines/stm32f4-emu/` + `public/vendor/board-engines/stm32f4-emu/site/` + `public/wasm/stm32_periph_wasm_bg.wasm`: glue `5df75c9a` + wasm `eaa153aa` + facades `3dcca2e2`/`1f36d0ed` + loader `abd3334f` | Same | `SAME` — owner build refreshed 2026-11-28 (CMP.W + enclosing-loop TB); runner enables `tb: true`, `tbMinRun: 600`. F1 boards use the separate `stm32f1-emu` engine above |

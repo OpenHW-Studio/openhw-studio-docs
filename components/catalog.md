@@ -46,6 +46,52 @@ Microcontrollers serve as the brain of your circuits. They run compiled firmware
 * **Description**: Low-power 8-bit AVR microcontroller in an 8-pin DIP package.
 * **Pinout**: `VCC`, `GND`, `PB0` to `PB5` (GPIO, ADC, PWM).
 * **Specifications**: Operating range: 2.7V to 5.5V. Max GPIO current: 20mA.
+* **Engine note**: routes to the AVR runner; no live ATtiny-specific verification recorded (registry limit `attiny-path-unverified`).
+
+### ESP32 family (`openhw-esp32`, `openhw-esp32sc`, `openhw-esp32s3`,
+`openhw-esp32c3`, `openhw-esp32c6`, `openhw-esp32-cam`) — all on esp32sim
+* **Description**: Xtensa/RISC-V ESP32 boards. Since 2026-12-10 **every**
+  ESP32 type boots on the esp32sim bridge (`Esp32ScRunner`); the legacy
+  `esp32-emu` engine is retired. `openhw-esp32` is a hidden legacy shell
+  kept so saved circuits resolve (on esp32sim); ESP32-CAM uses the
+  `ai-thinker-cam` preset (OV2640 model + kind-7 host still).
+* **Firmware**: merged flash `.bin` or Intel HEX only; no MicroPython.
+* **Limits**: no RMT/one-wire capture (DHT22/DS18B20/NeoPixel cells skip);
+  Wi-Fi gateway relay opt-in via `gateway:1`/`gatewayUrl`.
+* **Browser compile**: `esp32:esp32:esp32`, `esp32s3`, `esp32c3`, `esp32c6`
+  are four of the 16 in-browser FQBNs (see
+  [Browser compilation](../guides/browser-compile.md)).
+* Full per-board rows: [Board catalog](../platform/board-catalog.md).
+
+### Pico variants (`openhw-pico-2`, `openhw-pico-2-w`, `openhw-pico-eth`, `openhw-pico-2-eth`)
+* **Description**: RP2350 (Pico 2, Cortex-M33; RV32/Hazard3 variant via
+  `arch=riscv`) and W5500-Ethernet Pico shells on `pico-emu`, alongside
+  `openhw-pico` / `openhw-pico-w` above. Ethernet shells select SPI0/SPI1
+  via the `boardSpi` attr.
+* **Browser compile**: `rpipico`, `rpipicow`, `rpipico2`, `rpipico2w` and
+  `rpipico2:arch=riscv` are in-browser FQBNs.
+
+### STM32 boards (`openhw-stm32-bluepill`, `-maple-mini`, `-nucleo-f103rb`, GD32/F103 variants; `openhw-stm32f4`, `-f401`, `-f411`, `-f407ve`, `-f429`)
+* **Description**: STM32F1 (Cortex-M3) on `stm32f1-emu` and STM32F4
+  (Cortex-M4) on `stm32f4-emu`. The default F4 shell `openhw-stm32f4` maps
+  to `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG` — the 16th browser
+  FQBN (Discovery F407VG, live in-browser pack since 2026-12-10).
+* **Browser compile**: only `BLUEPILL_F103C8`, `NUCLEO_F411RE` and
+  `DISCO_F407VG` compile in-browser; other variants use the backend
+  compiler. GD32 shells compile as their closest F103 part.
+
+### Raspberry Pi & SBC boards (`openhw-pi3`, `openhw-rp4a`/`openhw-pi4`, `openhw-pi5`, `openhw-rp4b`)
+* **Description**: Pi 3 / Pi 4 (rp4a; `openhw-pi4` is a backward-compatible
+  alias) / Pi 5 are Pyodide peripheral models (no Linux/ARM), with an
+  opt-in unkernel generic-aarch64 Linux engine via the right-click
+  **Engine** menu; `openhw-rp4b` is the fixed sbc-emu real-AArch64-Linux
+  Pi 4 B identity. See [Board catalog](../platform/board-catalog.md).
+
+### micro:bit v2 & retro boards (`openhw-microbit-v2`; `openhw-8086`/`8088`/`8085`/`8051`/`6502`/`z80`/`rv32`)
+* **Description**: micro:bit v2 (nRF52833) runs a fixed `.bin` or
+  MicroPython `main.py` image per run; the retro family runs assembly
+  templates on the multi-CPU `8086emu` engine. Neither has a per-board
+  page in this catalog yet — see [Board catalog](../platform/board-catalog.md).
 
 ---
 
@@ -193,7 +239,7 @@ Sensors translate environmental conditions into analog voltages or digital signa
 * **Description**: Soil moisture probe measuring volumetric water content based on electrical conductivity.
 * **Pins**: `VCC`, `GND`, `AO` (Analog Out), `DO` (Digital Out).
 
-### BMP180 Pressure & Temp Sensor (`openhw-bmp180`)
+### BMP180 Pressure & Temp Sensor (`openhw-bmp180-breakout`)
 * **Description**: High-precision barometric pressure sensor using the I2C protocol.
 * **Pins**: `VCC`, `GND`, `SDA`, `SCL`.
 

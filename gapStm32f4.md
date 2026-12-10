@@ -1,5 +1,17 @@
 # gapStm32f4.md — stm32f4-emu@1.5.0 integration gaps (owner fills in)
 
+> **Reconciliation note (2026-12-10):** (1) **DISCO pack live** — the
+> Discovery board's FQBN `STMicroelectronics:stm32:Disco:pnum=DISCO_F407VG`
+> is the 16th browser-compile FQBN (`openhw-stm32f4` default; see
+> [Browser compilation](./guides/browser-compile.md)). (2) **TB-clock /
+> DHT fixes in:** the runner enables the engine TB clock (`tbMinRun: 600`)
+> with SysTick-paced fine stepping for DHT transactions — proven
+> 2026-12-10 in `stm32f4-runner.ts` (first `DHT_READ 24.00/50.01`) — and the
+> engine wasm was synced with mid-step SysTick pend + phase-preserving
+> fire. DS18B20/1-Wire cell status vs the `SysTick->VAL` patch: TODO verify
+> against `matrix.md` item 7 before claiming FULL. (3) Package version in
+> the frontend is now `stm32f4-emu@1.6.1`. Probe notes below are history.
+
 Probed 2026-10-02: `stm32f4-emu@1.5.0` (`STM32F4` facade via `index.mjs`, full `.d.ts`).
 Verified live: 2× `STM32F4.create({})` isolated via package entry
 (note: `site/stm32f4.js` direct import fails — `bindings` undefined —

@@ -108,6 +108,7 @@ void loop() {
 
 ## Simulation Notes
 - In real hardware, the DATA pin requires a 10kΩ pull-up resistor connected to VCC. The simulator mathematically emulates this pull-up resistor, meaning you do not need to add one to the virtual canvas.
+- **Board coverage (2026-12-10):** DHT22 host-truth cells are green on AVR, STM32F1 (the earlier RED was a stale engine build), Pico and STM32F4 (runner fine-stepping proven 2026-12-10, first read 24.00/50.01). On **esp32sim** boards DHT22 is **not** bridged (no RMT/one-wire capture export, `no-onewire-rmt-bridge`) — cells there stay skipped. DS18B20 (1-Wire) status on F4: TODO verify against `matrix.md`.
 - Right-click the component to manually sweep the temperature and humidity values live during simulation.
 
 ---

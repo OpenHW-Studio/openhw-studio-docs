@@ -2,6 +2,16 @@
 
 Terminal-first CLI for OpenHW Studio project management, headless simulation, serial monitoring, and library management.
 
+> **Reconciliation note (2026-12-10):** this CLI (`OpenHW-studio--cli/` in
+> the workspace; install/run from that folder) is distinct from the
+> simulator **AI Agent relay** (`openhw-studio-agent-relay/`, MCP over
+> `ws://127.0.0.1:8765/agent`, tools `agent.*`) — see
+> [AI Agent & MCP](../guides/ai-agent.md). The CLI's own MCP surface
+> (`circuit_validate` etc. in the migration notes below) is the older
+> headless path. Backend URL default `:5001` below is the CLI's `--backend-url`
+> default; workspace dev runs the backend on `:5000` — pass `--backend-url`
+> accordingly.
+
 ## Install
 
 ```bash

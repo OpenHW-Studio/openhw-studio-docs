@@ -2,8 +2,11 @@
 
 A gap is either **ABSENT** (the hardware/engine does not have it), **NONE**
 (the capability exists but no cell proves it), **PARTIAL**, or **BLOCKED** on an
-upstream C ABI. This page records the load-bearing ones as of **2026-11-29**.
-Full per-board detail stays in `OpenHW-studio-frontend/matrix.md`.
+upstream C ABI. This page records the load-bearing ones as of **2026-11-29**,
+reconciled **2026-12-10** (esp32-emu retired → all ESP32 on esp32sim; Pico
+fused-loop JIT; F4 TB-clock/DHT fine-stepping — see inline notes).
+Full per-board detail stays in `OpenHW-studio-frontend/matrix.md`
+(its pre-retirement esp32-emu rows are dated history, not current routing).
 
 [Back to the platform index](./README.md).
 
@@ -29,7 +32,7 @@ Full per-board detail stays in `OpenHW-studio-frontend/matrix.md`.
 | Classic ESP32 (`esp32sim`, `openhw-esp32sc`) | **ENGINE EVIDENCE ONLY** | Direct classic ABI WiFi and BLE (LE) proofs are green; frontend WiFi/BLE cells are skipped. One-wire/RMT, camera and MicroPython are not bridged on this runner |
 | ESP32-S31 `mosaico`, P4+C6 ESP-Hosted | **BLOCKED** | Association/DHCP and the guests' own network checks are real, but their pinned images open no TCP/UDP socket beyond the gateway — every NAT counter is 0, so app-level NAT is not claimed. `esp32sim_ble_virtual` returns rc 1 with `BLE is unsupported on this chip` |
 | ESP32-P4 standalone | **ABSENT** | No radio on the die: `esp32sim_wifi` and `nat_relay` both return 1 with `this chip has no WiFi`. Only the P4+C6 co-processor variant has WiFi |
-| ESP32 classic (`esp32-emu`) | **PARTIAL** | TWAI RX is proven, TX needs an ACKing peer (NO-GO oracle). The esp32sim virtual HCI is **LE-only**; BR/EDR mode 2 commands return `Unknown HCI Command` |
+| ESP32 classic (`esp32sim` via `openhw-esp32sc`; legacy `esp32-emu` retired 2026-12-10) | **PARTIAL** | The retired esp32-emu TWAI-RX-proven / TX-needs-ACK-peer row no longer routes anywhere. On esp32sim the runner carries an opt-in TWAI (`can:1`) gateway relay (`esp32sim_can_*`); the esp32sim virtual HCI is **LE-only**, BR/EDR mode 2 commands return `Unknown HCI Command`. TODO verify: classic TWAI TX cell status on esp32sim |
 | micro:bit v2 | **PASS (fixed bin) / BLOCKED (MicroPython)** | `microbit-ble`, `-ble-bumble` (real Bumble air, GATT read/write, pairing/RSSI), `-ble-phy` and `-ble-multipath` specs exist. MicroPython BLE stays blocked: no `bluetooth` module in the v2.1.2 port. The engine has a full BLE model but no cell drives some extras (e.g. the nRF52833 CRCC accelerator) |
 | unkernel / rp4b | **OUT OF SCOPE** | No BLE claim on either Linux engine; the four/five hooks are GPIO/I2C/SPI/PWM/ADC |
 
@@ -66,10 +69,14 @@ It is **not** SPICE:
   real-time browser execution, tiered hardware correlation) is explicitly
   **not achieved**; its slow radio numbers include one-off JIT setup and a
   loaded host and are not chip rankings.
-- HC-SR04, IR decode and servo input on `esp32-emu` are `PARTIAL`:
-  `pollGpioChanges()` returns pins/levels without timestamps, so a 10–12 µs
-  TRIG pulse gets one poll stamp and echo width relies on a drifting
-  steps/µs ratio. Needs an engine per-edge timestamp/cycle counter.
+- HC-SR04, IR decode and servo input on ESP32 are `PARTIAL`/skipped on
+  esp32sim: there is no RMT/one-wire transaction capture export in the
+  esp32sim bridge (`esp32sim_bridge_gpio_schedule` exists but stock-timing
+  DHT22/DS18B20 decode is unproven in-engine), so the registry limit
+  `no-onewire-rmt-bridge` keeps those cells `test.skip`, never weakened.
+  (The pre-retirement esp32-emu wording — `pollGpioChanges()` without
+  per-edge timestamps drifting the echo width — described the deleted SAB
+  engine and no longer routes.)
 - Sensor values on Pyodide follow a shared behavioural environment, not real
   calibration curves, bus arbitration, jitter or device quirks; camera frames
   are deterministic test patterns.
@@ -80,12 +87,12 @@ It is **not** SPICE:
 | --- | --- |
 | Pico 2 RV32 ILI9341 | Real engine-side large SPI frame stall (`ILI_RDY` only, host `writeCount=0`); skipped with an exact reason, not weakened |
 | Pico W family coverage | Only seven representative components were re-swept on each W board; full-family chunks were not |
-| ESP32 NeoPixel (WS2812) | `PARTIAL`: Adafruit transmits over RMT and the engine ends a TX after one symbol (one word per `show()`); runner tap is ready, owner work remains |
-| ESP32-CAM LAN | `FLAKY`: the second board sometimes never joins; server side completes |
+| ESP32 NeoPixel (WS2812) | `PARTIAL`/skipped on esp32sim: Adafruit transmits over RMT and the esp32sim bridge has no RMT/one-wire capture export (`no-onewire-rmt-bridge`), so NeoPixel cells stay `test.skip`. (Pre-retirement esp32-emu "one word per `show()`" runner-tap note is history.) |
+| ESP32-CAM LAN | `FLAKY` (pre-retirement esp32-emu cell): the second board sometimes never joins; server side completes. On esp32sim the CAM preset runs the OV2640 model with a kind-7 host still; a cam-board gateway/LAN cell is not yet proven — TODO verify |
 | sbc-emu component breadth | 20 of 141 manifests have host truth; 121 explicit skips. PWM and 1-Wire are blocked on real µs timing; no logic solver; no generic bus reply on the stock upstream ABI (the clone `7ea9187` adds I2C/SPI/edge/UART exports) |
 | Retro | 8086 PIC / 8237 DMA and 8051 timers beyond Timer0 mode 1 have no cell |
 | ATtiny85 | Routes to the AVR runner but has no live ATtiny-specific verification |
-| F4 one-wire | `stm32f4-1wire` remains 5 failed / NO-GO (`SysTick->VAL` latch patch delivered, not applied) |
+| F4 one-wire / DHT22 | DHT22 on F4: runner fine-stepping (512-instr slices, mid-chunk DHT poll) proven 2026-12-10 in `stm32f4-runner.ts` (first `DHT_READ 24.00/50.01`); engine TB-clock sync (`e2326406`, mid-step SysTick pend + phase-preserving fire) and `tbMinRun: 600` are in. DS18B20/1-Wire: `matrix.md` still lists the `SysTick->VAL` latch patch as delivered-not-applied (cell RED) — TODO verify: whether the December engine sync closed the 1-Wire cell or only DHT22 |
 | Pi speed pill | `pi-all-boards-matrix.spec.js` covers all four Pi identities, but no per-cell pass count is retained in the repo |
 
 ## Stale and superseded documents

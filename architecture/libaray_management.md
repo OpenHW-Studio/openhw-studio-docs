@@ -1,5 +1,14 @@
 # Library Management Architecture
 
+> **Reconciliation note (2026-12-10):** this describes the **backend**
+> two-tier library pool. Browser compilation resolves libraries from packed
+> wasm-compiler catalog rows (plus family `extensions`) in
+> `OpenHW-studio-frontend/src/compile/browserSupport.js`, with backend ZIPs
+> fetched via `zipLibraries.js` only when a library is unpacked — see
+> [Browser compilation](../guides/browser-compile.md). TODO verify: the
+> 512 MB/400 MB pruning numbers against the current backend manager before
+> quoting them as live configuration.
+
 This document defines the architectural implementation for the OpenHW Studio compiler's Library Manager. The goal of this system is to establish a robust, fast, and space-efficient way to handle Arduino libraries, ensuring isolated versioning for concurrent user simulations without bloating the server.
 
 ## Overview: Two-Tier Library Pool

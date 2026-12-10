@@ -1,5 +1,13 @@
 ﻿# FEATURE: Intelligent Board Compatibility Check
 
+> **Status (2026-12-10): proposal.** No `boardCompatibility` /
+> `runBoardCompatibilityCheck` symbols were found in the current frontend
+> (`grep` over `src/` returns no hits), so the grayed-out "Wire To" menu
+> described below is **not verified as shipped**. TODO verify: whether an
+> equivalent check lives under a different name (autowiring worker /
+> `useAutowiring`) before treating this as implemented. The duplicated
+> second half of the original page is kept below as the review draft.
+
 ## Overview
 This feature grays out boards in the "Wire To" context menu if they lack the available pins or resources to support the selected component. This prevents user frustration and provides immediate feedback on circuit constraints.
 
