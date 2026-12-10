@@ -7,7 +7,7 @@ outline: deep
 # Classroom System Routing & Middleware
 
 ## Executive Summary
-The Classroom System exposes its backend capabilities through a dedicated Express router (`classroomRoutes.js`), mounted at the `/api/classroom` base path. Every route within this domain is strictly gated by a custom JWT authentication middleware, ensuring zero unauthenticated access. 
+The Classroom System exposes its backend capabilities through a dedicated Express router (`classroomRoutes.js`), mounted at the `/api/classroom` base path (also mounted at the plural alias `/api/classrooms` in `src/routes/api.js`, verified 2026-12-10). Every route within this domain is strictly gated by a custom JWT authentication middleware, ensuring zero unauthenticated access. 
 
 Additionally, the system utilizes a specialized `multer` configuration to safely process multipart/form-data for assignment and notice attachments.
 

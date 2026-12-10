@@ -1,4 +1,6 @@
-﻿# ISSUES FOUND & FIXED - Component Telemetry Capture
+# ISSUES FOUND & FIXED - Component Telemetry Capture
+
+> Historical diagnostic record (reconciled 2026-12-10): this page documents a specific Pico + LCD2004 (I2C) grading-capture investigation from May 2026. Current telemetry contracts are in [Telemetry Architecture](./telemetry-architecture.md) and the AI Agent's bounded `agent.telemetrySummary` tool ([AI Agent & MCP](../guides/ai-agent.md)); dated pin-name/event-count claims should not be quoted as current behaviour.
 
 ## Problems Found in Your Diagnostic Report
 

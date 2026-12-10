@@ -31,7 +31,18 @@ OpenHW Studio Frontend is the **visual client** of the simulator platform. It al
 It connects to one backend service:
 - **Compiler Backend** (`http://localhost:5001`) — compiles C++ code to `.hex`
 
-The simulation itself runs entirely **in the browser** via a Web Worker powered by `avr8js`.
+The simulation itself runs entirely **in the browser** via Web Workers powered by per-family engines (`avr8js`, `pico-emu`, `esp32sim`, `stm32f1-emu`, `stm32f4-emu`, `8086emu`, Pyodide/unkernel/sbc-emu) — `avr8js` covers only the AVR boards.
+
+> **Reconciliation note (2026-12-10):** (1) Compilation is browser-first for
+> 16 FQBNs (`src/compile/browserSupport.js`); the Compiler Backend below is
+> the fallback — see [Browser compilation](../guides/browser-compile.md).
+> (2) New in-simulator surfaces: [Component Creator](../guides/component-creator.md),
+> [AI Agent panel & MCP relay](../guides/ai-agent.md) (opt-in `?agent=1`),
+> and the current tab chrome in [Console & Panels](../guides/console-and-panels.md).
+> (3) Backend port: pages below saying `:5001` reflect the `PORT` env
+> default in backend examples; `VITE_API_BASE_URL` governs what this
+> frontend actually calls (workspace dev uses `:5000`, health at
+> `/api/health`). Keep `.env` and the running backend in agreement.
 
 ---
 

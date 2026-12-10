@@ -121,7 +121,8 @@ void loop() {
 
 ## Simulation Notes
 - In OpenHW Studio, ensure you select an "ESP32" board definition in the editor to use ESP32-specific libraries like `WiFi.h`.
-- The simulator provides a virtual Wi-Fi environment, allowing code like `WiFi.scanNetworks()` to function and return simulated access points.
+- **Engine (2026-12-10):** this legacy shell is hidden in the palette but kept registered so saved circuits resolve — and it now boots on **esp32sim** (`Esp32ScRunner`), not the retired `esp32-emu` engine. Firmware must be a merged flash `.bin` (or Intel HEX); MicroPython images are not bridged. The unified-gateway Wi-Fi relay is opt-in (board attrs `gateway:1` / `gatewayUrl`, off by default); do not rely on `WiFi.scanNetworks()` returning access points in the frontend until a scan cell proves it — TODO verify.
+- One-wire/RMT timing peripherals (DHT22, DS18B20, NeoPixel over RMT) are not bridged on esp32sim (`no-onewire-rmt-bridge`); their cells stay skipped rather than faked.
 - Pay attention to the baud rate! The ESP32 standard debug baud rate is typically `115200`, whereas standard Arduinos often default to `9600`.
 
 ---

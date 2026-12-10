@@ -95,6 +95,7 @@ void loop() {
 
 ## Simulation Notes
 - The OpenHW Studio simulator provides a virtual Wi-Fi environment for the Pico W. However, you must use the appropriate Pico W SDK or Arduino Core libraries to interact with the simulated wireless chip.
+- **Engine (2026-12-10):** Pico-family boards run on `pico-emu` with the closed-form fused-loop JIT wasm build and a speed-aware per-tick budget (the old flat cap undershot 2x pacing). Pico W / Pico 2 W BLE is wired (HCI bridged to the gateway/Bumble; external GATT uses the engine's static host-side DB) — see [Verification](../platform/verification.md).
 - Standard digital I/O, PWM, and I2C/SPI functions work identically to the standard Raspberry Pi Pico.
 
 ---

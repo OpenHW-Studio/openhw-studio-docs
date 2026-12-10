@@ -1,5 +1,12 @@
 ﻿# Simulation Telemetry API Documentation
 
+> **Reconciliation note (2026-12-10):** `setTelemetryEnabled` below is
+> implemented on the runners (`avr-runner.ts`, `arm-runner-base.ts`).
+> External agents get a bounded read surface instead of the raw APIs:
+> `agent.telemetrySummary` / `agent.getTrace` / `agent.snapshot` via the
+> [AI Agent relay](../guides/ai-agent.md). The dated diagnostic bundles in
+> the sibling telemetry pages are kept as history (see banners there).
+
 This document describes the high-performance telemetry infrastructure integrated into the simulation engine. It is designed for behavioral verification, autograding, and deep diagnostics.
 
 ## Core Concepts

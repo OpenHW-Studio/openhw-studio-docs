@@ -1,5 +1,10 @@
 ﻿# Grading Engine v2.5: Quick Reference Card
 
+> Historical (May 2026, reconciled 2026-12-10): v2.5 tolerance figures
+> below are the record at writing. For current grading behaviour see
+> [Implementation Guide v2.5](./implementation-v2-5.md) addendum and
+> [Grading Overview](../grading/overview.md).
+
 **TL;DR Version - Print this!**
 
 ---

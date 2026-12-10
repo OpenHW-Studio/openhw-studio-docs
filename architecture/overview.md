@@ -1,5 +1,17 @@
 ﻿# AUTO-GRADING SYSTEM ARCHITECTURE & ISSUES MAP
 
+> **Reconciliation note (2026-12-10):** despite the sidebar label "System
+> Overview", this page is a **grading** issues map (May 2026), not a system
+> overview — the current simulator/platform overview lives in
+> [Platform index](../platform/README.md) and
+> [Browser compilation](../guides/browser-compile.md). The `localhost:5001`
+> compile endpoint below is the env-configurable backend default in older
+> frontend docs; local workspace runs use `:5000`
+> (`http://localhost:5000/api`). Treat the numbered issue scenarios as a
+> dated audit trail; see [Grading Overview](../grading/overview.md) for the
+> current grading-worker description. TODO verify: which of the listed
+> crash scenarios are still open in `grading-engine.worker.ts`.
+
 ## CURRENT ARCHITECTURE FLOW
 
 ```

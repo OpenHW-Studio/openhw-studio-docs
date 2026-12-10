@@ -1,4 +1,6 @@
-﻿# Grading Engine: Summary of Changes and Updates
+# Grading Engine: Summary of Changes and Updates
+
+> Historical release record (reconciled 2026-12-10): entries below are dated May 2026 notes/patches. Superseded claims (compile via `localhost:5001` only, pre-browser-compile, pre-esp32sim-retirement) are kept as history — current facts live in [Platform](../platform/README.md) and [Browser compilation](../guides/browser-compile.md).
 
 ## Changes Applied (Latest Build)
 

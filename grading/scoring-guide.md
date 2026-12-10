@@ -1,5 +1,10 @@
 ﻿# Complete Grading Score Calculation Guide
 
+> Historical (v2.5, May 9, 2026; flagged 2026-12-10). Weights/formulas
+> below are the v2.5 record (`0.25S + 0.25L + 0.40B + 0.10C`, 400 ms
+> tolerance). TODO verify against the current Rust grading engine +
+> `grading-engine.worker.ts` before relying on exact weights.
+
 **Reference**: Full scoring system with formulas, weightages, and real examples  
 **Version**: v2.5 (Fixed 400ms tolerance)  
 **Date**: May 9, 2026

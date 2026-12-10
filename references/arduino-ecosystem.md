@@ -16,7 +16,7 @@ OpenHW Studio's ability to seamlessly compile and run code originally meant for 
     The Arduino core software provides the foundational API (like `digitalWrite`, `Serial.print`, etc.) that simplifies microcontroller programming.
   </div>
   <div class="ref-usage">
-    <strong>Usage in OpenHW Studio:</strong> We utilize compiled versions of the Arduino Core (for AVR and RP2040) so that user-written sketches run exactly as they would on physical Arduino boards. Furthermore, the studio integrates with popular open-source Arduino libraries to interface with sensors and displays.
+    <strong>Usage in OpenHW Studio:</strong> We utilize compiled versions of the Arduino Cores (AVR, RP2040/RP2350, ESP32, and STM32F1/F4 for the packed FQBNs) so that user-written sketches run on the matching board engines. Sixteen FQBNs compile in the browser from packed core/library packs (including `DISCO_F407VG`); the rest compile on the backend — see <a href="../guides/browser-compile.md">Browser compilation</a>. Furthermore, the studio integrates with popular open-source Arduino libraries to interface with sensors and displays.
   </div>
   <div class="ref-actions">
     <a href="https://github.com/arduino/ArduinoCore-avr" target="_blank" class="ref-btn">

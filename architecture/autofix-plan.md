@@ -1,5 +1,10 @@
 ﻿# Autofix Engine Roadmap & Coverage Tracking
 
+> **Status (2026-12-10): dated snapshot.** Rule/coverage counts below
+> (24 rules, 11 autofixes) are the engine's state at writing and were not
+> recounted in this pass — TODO verify against the current validator rule
+> list and `src/worker/autofix.worker.ts` before quoting coverage.
+
 This document tracks the parity between the **Circuit Validation Engine** (the detector) and the **Rust Autofix Engine** (the repairman).
 
 ## [DATA] Summary Status

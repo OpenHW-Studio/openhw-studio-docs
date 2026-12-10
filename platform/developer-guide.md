@@ -14,6 +14,7 @@ repository. Paths below are relative to the workspace root
 | Backend API / compiler | `openhw-studio-backend/` | repository's normal start script | `http://localhost:5000/api` — health check `http://localhost:5000/api/health` |
 | Unified IoT gateway | `openhw-unified-gateway/` | `./openhw-gw` (or `go run .`) | `127.0.0.1:5030`, WebSocket `/api/network-gateway`; `GATEWAY_PORT` overrides |
 | This documentation site | `openhw-studio-docs/` | `npm run docs:dev` | `http://localhost:5174` (VitePress, `base: /docs/`) |
+| AI Agent relay (optional, dev-only) | `openhw-studio-agent-relay/` | `npm run start` (`node dist/index.js`) | MCP server + `ws://127.0.0.1:8765/agent` rooms; simulator bridge enabled with `?agent=1` — see [AI Agent & MCP](../guides/ai-agent.md) |
 
 The frontend README's environment table lists `VITE_API_BASE_URL` default
 `http://localhost:5001/api`, while its sample `.env` uses `http://localhost:5000/api`.
@@ -88,7 +89,12 @@ TMPDIR=$PWD/.tmp-vitest TEMP=$PWD/.tmp-vitest TMP=$PWD/.tmp-vitest \
 
 ## Adding a component
 
-- Create `openhw-studio-emulator/src/components/<id>/manifest.json` plus the
+- **In-simulator (users / prototypes):** the Component Creator places a
+  starter folder under `project/components/<type>/` and live-applies it via
+  Apply/Test — no emulator-repo edit needed. See
+  [Component Creator](../guides/component-creator.md).
+- **Built-in (developers):** create
+  `openhw-studio-emulator/src/components/<id>/manifest.json` plus the
   model implementation; export any schematic symbol from
   `src/components/index.ts`. The frontend attaches `SCHEMATICS` to
   `COMPONENT_REGISTRY` in

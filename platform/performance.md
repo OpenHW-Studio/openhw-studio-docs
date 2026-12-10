@@ -86,12 +86,28 @@ claimed**; BLE returns `unsupported on this chip` on both.
 
 ### Frontend A/B contrast
 
-`esp32sc-vs-esp32.spec.js` compares the same sketch on both engines. One clean
-run: `openhw-esp32sc` needle at 4,547 ms wall, guest/wall **0.945**;
-`openhw-esp32` (esp32-emu) at 5,458 ms, guest/wall **2.607** — esp32-emu
-fast-forwards `delay()` idle time, so its ratio can exceed 1. Earlier runs on
-the same host measured 14,282 ms / 0.998 and 4,506 ms / 0.732. Treat the pair
-as one A/B sample, not a leaderboard.
+> **Superseded 2026-12-10:** `esp32-emu` was retired; both shells now boot on
+> esp32sim, so this A/B is a historical sample only, not a current
+> comparison. At retirement the merged tree measured the classic
+> `openhw-esp32` delay sketch at 1.004x guest/wall at the 1x setting and
+> `openhw-esp32-cam` at 1.645x at 2x (82.3% of setting) on esp32sim.
+
+Pre-retirement `esp32sc-vs-esp32.spec.js` compared the same sketch on both
+engines. One clean run: `openhw-esp32sc` needle at 4,547 ms wall, guest/wall
+**0.945**; `openhw-esp32` (esp32-emu) at 5,458 ms, guest/wall **2.607** —
+esp32-emu fast-forwards `delay()` idle time, so its ratio can exceed 1. Earlier
+runs on the same host measured 14,282 ms / 0.998 and 4,506 ms / 0.732. Treat
+the pair as one A/B sample, not a leaderboard.
+
+### Pico: fused-loop JIT and speed-aware budget
+
+The Pico runner now loads the closed-form fused-loop JIT wasm
+(`70cab181`, pico-emu mirror of `fix/pico-2x`) with `_picoemu_set_jit(1)`
+where available, and caps the per-tick budget speed-aware: the flat
+2.5M-instruction cap held a 2x-paced M0+ guest to ~1.5625x, so the cap now
+scales with the speed setting (`c2f81f27`; delay-sketch trueRate
+1.55 → 2.00 at 2x). Absolute ratios remain host-dependent dated
+measurements, not guarantees.
 
 ## rp4b (sbc-emu): snapshot boot optimisation
 

@@ -1,5 +1,14 @@
 ﻿# Grading & Behavioral Audit — Frontend Reference
 
+> **Reconciliation note (2026-12-10):** the grading worker referenced here
+> (`src/worker/grading-engine.worker.ts`, `GRADING_COMPLETE` →
+> `GradingReport` with `spatial/logic/behavioral/verified_code_score`) is
+> still the live path from `GradingPage.jsx`. The PNG-metadata and
+> telemetry-string contracts below are as implemented at writing; verify
+> field names against the current worker before building on them — the
+> worker now captures in sim-time (see implementation-v2-5 addendum).
+> TODO verify: `verified_code_score` producer (Rust engine) version.
+
 This document explains the frontend-visible grading data, the meaning of Temporal (behavioral) fidelity, Verified Code Score, and the planned alignment between the UI table and the Rust engine matcher.
 
 **Files touched**

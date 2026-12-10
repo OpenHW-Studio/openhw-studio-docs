@@ -1,5 +1,14 @@
 # gapPico.md — pico-emu@1.0.3 integration gaps (owner fills in)
 
+> **Reconciliation note (2026-12-10):** the Pico W BLE item below is no
+> longer deferred — Pico W / Pico 2 W BLE is wired (8 cells green together:
+> internal/external GATT, real-Bumble advertising, fake-controller and
+> internal-room cells; see [Verification](./platform/verification.md)).
+> The runner now loads the closed-form fused-loop JIT wasm (Dec 2026
+> mirror, with `_picoemu_set_jit(1)` where available) and a speed-aware
+> per-tick budget cap. The 2026-10-02 probe notes below are history;
+> re-derive current gaps from `matrix.md` + [Known gaps](./platform/known-gaps.md).
+
 Probed 2026-10-02: `pico-emu@1.0.3` (`picoemu.wasm.js` Emscripten, `_picoemu_*` × ~90).
 Verified live: init/step/load_uf2/load_elf/write_uart/read_uart/set_gpio/get_gpio_out/is_halted/set_clock,
 2× Module instances isolated, hello_world.uf2 boots (37B UART), micropython_rp2040.uf2 REPL works
@@ -21,7 +30,7 @@ Verified live: init/step/load_uf2/load_elf/write_uart/read_uart/set_gpio/get_gpi
       for `openhw-pico-eth` / `openhw-pico-2-eth` (FQBN wiznet_5500_evb_pico[_2],
       CSn17/RSTn20/INTn21, `boardSpi` attr 0/1). Live proxy socket
       (`--board-live`/`--net-w5500`) stays deferred.
-- [ ] BLE: `_bt_hci_enable` stays deferred (no HCI peer plumbing).
+- [x] BLE: wired since this probe — HCI bridged to the unified gateway/Bumble (see reconciliation note above; external GATT uses the engine's static host-side DB, handles `0x0011`/`0x0012`).
 - [ ] W6300 (pico-w6300): package board exists but arduino-pico has NO W6300
       board entry (only W5500 `wiznet_5500_evb_pico[_2]`) — no compile target,
       so no `openhw-pico-w6300` shell. Needs core support or custom FQBN.

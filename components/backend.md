@@ -2,6 +2,15 @@
 
 > The Express.js REST API server that compiles Arduino C++ sketches into `.hex` machine code using `arduino-cli`, and handles user authentication and data storage via MongoDB.
 
+> **Reconciliation note (2026-12-10):** compilation is now browser-first for
+> 16 FQBNs ([Browser compilation](../guides/browser-compile.md)); this
+> backend is the fallback for unpacked FQBNs/libraries and still owns auth,
+> classroom and project APIs. Port numbers below (`5001`) are the `PORT`
+> env examples — workspace dev runs this server on `:5000`
+> (`http://localhost:5000/api/health`); the frontend follows
+> `VITE_API_BASE_URL`. Simulations run in browser workers; there are no
+> backend QEMU/Renode simulation processes.
+
 ---
 
 ## Table of Contents

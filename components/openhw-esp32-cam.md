@@ -96,7 +96,7 @@ void loop() {
 ```
 
 ## Simulation Notes
-- The OpenHW Studio simulator currently provides a simulated "dummy" camera feed for testing basic image capture and streaming scripts.
+- **Engine (2026-12-10):** ESP32-CAM boots on **esp32sim** (the legacy `esp32-emu` camera pump was deleted with that engine). The runner's `esp32cam` preset boots the engine's `ai-thinker-cam` board arg, which attaches the OV2640 SCCB/DVP model, and loads a deterministic kind-7 host still (160×120 PPM converted by the board model; raw RGB565/YUV422 or host baseline JPEG, fixed ~10 FPS). Frame-content cells remain honest skips until asserted against this model — camera output is a host still through the engine model, not a live sensor feed and not the retired esp32-emu "dummy feed" path.
 - To program the ESP32-CAM in reality, you need an external USB-to-Serial adapter. In the simulator, this flashing step is handled virtually and instantly when you press "Upload".
 - In the simulator environment, `IO4` is fully modeled and will illuminate the graphical flash LED component on the board SVG.
 

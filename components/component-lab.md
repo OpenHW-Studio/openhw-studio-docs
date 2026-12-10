@@ -40,6 +40,16 @@ component-lab
 
 # Component Lab (`ComponentLab.jsx`)
 
+> **Reconciliation note (2026-12-10):** the Component Lab still exists at
+> route `/alignment-lab` (`src/pages/simulationpage/ComponentLab.jsx`,
+> 15px `GRID_SIZE` pin grid below), but it is **not** the primary
+> custom-component flow. Since Dec 2026 the primary in-simulator authoring
+> path is the [Component Creator](../guides/component-creator.md) (palette
+> starter → designer panel → Apply/Test from inside a simulation project).
+> Use the Lab for pixel-alignment tuning; use the Creator to ship a
+> component. The AI Agent can also create/apply components headlessly
+> (`agent.createComponent` / `agent.applyComponent`).
+
 The Component Lab is a dedicated developer tool within OpenHW Studio that allows advanced users to design and manifest custom electronic components.
 
 ## Authoring Features

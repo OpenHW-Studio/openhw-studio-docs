@@ -21,6 +21,13 @@ During validation, the engine constructs this graph and executes advanced graph-
 
 ## The 24 Global Validation Rules
 
+> TODO verify (2026-12-10): the rule count/title is carried from the
+> original page; rules now also live in per-component `validation.ts`
+> modules (structured issues via `createValidationIssue`, see
+> [Migration Guide](../guides/migration.md)), so recount against
+> `openhw-studio-emulator/src/circuit-validation/rules/` + component
+> validators before quoting "24" as exact.
+
 Here is a comprehensive breakdown of the global rules registered within the simulator's rules engine.
 
 | Rule ID | Severity | Priority | Scope & Purpose |

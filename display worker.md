@@ -1,5 +1,18 @@
 # OffscreenCanvas Display Rendering Architecture
 
+> **Status (2026-12-10): implemented.** The Phase-1 design below shipped:
+> render worker at `OpenHW-studio-frontend/src/worker/display.render.worker.ts`,
+> `IDisplayRenderer`/`DisplayFrame` contract in
+> `openhw-studio-emulator/src/display/IDisplayRenderer.ts` (context in
+> `src/display/DisplayRenderContext.ts`), frontend provider in
+> `src/pages/simulationpage/context/DisplayRenderContext.jsx`, and the
+> simulation↔render `MessageChannel` wiring in
+> `src/pages/simulationpage/runWorkers.js` + `SimulatorPage.jsx`
+> (`DisplayRenderProvider`). Path corrections vs the proposal text below:
+> the worker lives in the **frontend** `src/worker/` (not the emulator
+> package), and the channel setup is in `runWorkers.js` (not inline in
+> `SimulatorPage`). Read the rest as the design record, not a to-do list.
+
 ## Background & Goal
 
 Currently, all display component rendering (ILI9341, SSD1306, Nokia 5110, etc.) runs on the **main thread** via React `useEffect` hooks that call `ctx.putImageData(...)` or `requestAnimationFrame`. This causes **UI stuttering** and **FPS drops** because:

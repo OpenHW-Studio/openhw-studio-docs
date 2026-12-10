@@ -1,5 +1,13 @@
 ﻿# AUTO-GRADING SYSTEM COMPREHENSIVE AUDIT REPORT
 
+> Historical audit (May 8, 2026; flagged 2026-12-10). Findings below
+> describe the worker/PNG/compile pipeline as audited then — e.g. the
+> "two competing workers" collision and `localhost:5001` compile calls.
+> Do not treat severity assignments as current status without re-checking
+> `grading-engine.worker.ts`; the remediation record is in
+> [Code Patches](../releases/code-patches.md) and
+> [Implementation Guide v2.5](../guides/implementation-v2-5.md).
+
 **Date:** May 8, 2026  
 **Scope:** Full architecture audit covering Engine, Workers, UI, WASM, PNG handling, and compilation pipeline
 

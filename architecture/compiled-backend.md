@@ -1,5 +1,14 @@
 # [BOARD] OpenHW-Studio: Compiler Backend Architecture
 
+> **Reconciliation note (2026-12-10):** see the same note on
+> [Compiler Backend](./compiler-backend.md) — 16 FQBNs now compile in the
+> browser ([Browser compilation](../guides/browser-compile.md)) and this
+> backend is the fallback; simulations run in browser workers, not backend
+> VMs. The weighted-queue/isolated-workspace design below describes the
+> backend compiler that still serves non-packed FQBNs. TODO verify exact
+> queue weights/timeout (30 s here vs 180 s in compiler-backend.md) against
+> `openhw-studio-backend/src/services/compileQueueManager.js`.
+
 > **Role:** Orchestrates the high-performance, isolated compilation of Arduino C++ sketches into machine-level `.hex`/`.uf2` binaries, manages virtual filesystem bundling for MicroPython/CircuitPython, and operates a robust, weighted concurrency queue with a 1 GB partitioned library storage manager.
 
 ---

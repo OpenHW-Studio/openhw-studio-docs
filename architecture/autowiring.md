@@ -48,6 +48,15 @@ These components use the universal wiring engine but may require manual code twe
 - **Relay Module**: Opto-coupler and high-power isolation logic.
 - **ESP32 Support**: Mapping logic for 3.3V logic levels and WiFi initialization.
 
+> **Reconciliation note (2026-12-10):** ESP32 boards are no longer pending
+> as *boards* — classic/CAM/S3/C3/C6 all run on esp32sim (see
+> [Board catalog](../platform/board-catalog.md)). Whether the autowiring
+> engine's helper/code generation covers those ESP32 shells is a separate
+> question: TODO verify against `src/workers/autowiring.worker.ts` pin data
+> (`npm run check:autowiring-pins`) before claiming autowiring support for
+> ESP32. The "Fully Implemented" table above is the engine's support status
+> at writing and was not re-verified component-by-component in this pass.
+
 ---
 
 ## 📐 Design Standards
@@ -63,7 +72,7 @@ These components use the universal wiring engine but may require manual code twe
 ---
 
 ## 🧪 Documentation & Walkthroughs
-- Detailed implementation notes can be found in `C:\Users\Danish\Documents\simulator\openhw-studio-autowiring-engine\README.md`.
+- Detailed implementation notes can be found in `openhw-studio-autowiring/README.md` (workspace root; Rust source + `pkg/`), mirrored into the frontend at `src/wasm/autowiring/`.
 - Historical progress is tracked in the project's internal `walkthrough.md`.
 
 

@@ -2,6 +2,18 @@
 
 # Complete Deployment Guide for OpenHW Studio
 
+> **Reconciliation note (2026-12-10):** deployment flow below is unchanged
+> in shape (GitHub production environment + Docker Hub secrets, docs cloned
+> at frontend build time, served under `/docs/`). Two updates: (1) local
+> dev backend port in this workspace is `:5000` (`PORT=5000` in §Phase 2 is
+> correct for local; the frontend follows `VITE_API_BASE_URL`) — see
+> [Developer guide](../platform/developer-guide.md); (2) the production
+> bundle now also ships the in-browser compiler packs for 16 FQBNs and the
+> esp32sim bridge wasm from repo-pinned bytes (no owner-folder paths at
+> runtime) — see [Engine bytes](../platform/engine-bytes.md). TODO verify:
+> secret names/environments against the current GitHub Actions workflows
+> before a production deploy.
+
 This is your ultimate, step-by-step guide to taking your project from GitHub to your live Ubuntu server. Follow these steps in exact order.
 
 ---

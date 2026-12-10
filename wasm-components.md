@@ -16,10 +16,21 @@ LED ships a pure-JS smoke core only (proves dispatch, no `.wasm`).
 
 ## Scaffold
 
+The scaffold script lives in the emulator repo (run it from there):
+
 ```sh
+cd openhw-studio-emulator
 node scripts/new-component.mjs --type openhw-foo --runtime wasm \
   --pins VCC,GND,SDA,SCL --slotKind 4 --fields f0:value,i0:enabled
 ```
+
+> **Reconciliation note (2026-12-10):** for a component that only needs to
+> exist inside one simulator project, prefer the in-simulator
+> [Component Creator](./guides/component-creator.md) (or the AI Agent's
+> `agent.createComponent`) — the scaffold above is for adding a built-in
+> component to the emulator package. The `SAB_LAYOUT_VERSION` handshake
+> referenced in [Protocol API](./protocol-api.md) is currently
+> `SAB_LAYOUT_VERSION = 3` (`OpenHW-studio-frontend/src/worker/sab/layout.ts`).
 
 Emits: `manifest.json` (+`sab`/`ui`/`sim`/`wasm` keys), `logic.ts`
 (`WasmComponent` subclass + REQUIRED slow-but-correct JS reference),

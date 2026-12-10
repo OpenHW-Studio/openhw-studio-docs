@@ -1,5 +1,9 @@
 ﻿# Grading Engine: Analysis, Issues, and Solutions
 
+> Historical diagnostics (May 2026; flagged 2026-12-10). The three-bundle
+> metrics below motivated the v2.5 sim-time fixes; they are not current
+> pass rates. See [Implementation Guide v2.5](../guides/implementation-v2-5.md).
+
 ## Executive Summary
 
 Three diagnostic bundles reveal critical insights into temporal matching, event capture, and time-drift handling:

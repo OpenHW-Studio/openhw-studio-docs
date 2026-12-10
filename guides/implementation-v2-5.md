@@ -4,6 +4,12 @@
 **Date**: May 9, 2026  
 **Status**: [OK] Deployed
 
+> **Historical note (2026-12-10):** this is the dated v2.5 record. The
+> grading worker (`src/worker/grading-engine.worker.ts`) has since moved to
+> sim-time-driven capture (see the addendum below); current behaviour is
+> described in [Grading Overview](../grading/overview.md). Numbers below
+> (tolerances, event counts) are May 2026 measurements, not live guarantees.
+
 ## Addendum (May 9, 2026 - Sim-Time Mode)
 
 This guide documents the v2.5 wall-clock stabilization step. The current grading worker has now moved to sim-time-driven capture for grading runs:

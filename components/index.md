@@ -19,6 +19,7 @@ title: "Components"
 
 
   <h1>Simulator Components</h1>
+  <p><!-- reconciled 2026-12-10: this legacy card grid is kept for the components that have pages below; for current board/engine routing (esp32sim-canonical ESP32, Pico/DISCO/STM32 variants, Pi/micro:bit/retro boards without individual pages) see the <a href="./catalog">Component Catalog</a> and <a href="../platform/board-catalog">Board Catalog</a>. Custom components: <a href="../guides/component-creator">Component Creator</a>. --></p>
   <div class="grid">
     <a href="openhw-dht22.html" class="card">
       <h3>DHT22</h3>

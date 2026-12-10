@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: Hardware Simulation
-    details: High-fidelity emulation of Arduino, RP2040, and custom peripherals.
+    details: Browser emulation for Arduino, RP2040/RP2350, ESP32 (esp32sim), STM32F1/F4, retro CPUs and Pi models — with in-browser compilation for 16 board FQBNs.
     icon:
       svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>'
   - title: Autograding Engine
@@ -29,6 +29,10 @@ features:
     details: Deep-dive into pin states, UART logs, and signal traces.
     icon:
       svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
+  - title: Create & Automate
+    details: In-simulator Component Creator, plus an opt-in MCP AI Agent (relay + tools) that can drive the live simulator.
+    icon:
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>'
   - title: Modern UI
     details: A seamless, high-performance web interface for circuit design.
     icon:

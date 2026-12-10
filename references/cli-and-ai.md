@@ -16,7 +16,7 @@ The OpenHW Studio CLI bridges the web-based simulation environment with local de
     An open standard that enables AI models to securely interact with local data sources and tools.
   </div>
   <div class="ref-usage">
-    <strong>Usage in OpenHW Studio:</strong> The core architecture of the `openhw-studio-cli` is built around the MCP SDK, allowing intelligent agents and local tools to interface with the simulator's hardware models and tests.
+    <strong>Usage in OpenHW Studio:</strong> The core architecture of the `openhw-studio-cli` is built around the MCP SDK, allowing intelligent agents and local tools to interface with the simulator's hardware models and tests. Separately (2026-12-10), the live simulator itself is agent-driveable: `openhw-studio-agent-relay` exposes MCP tools (`agent.*`, v1) to an external agent over `ws://127.0.0.1:8765/agent` rooms — see <a href="../guides/ai-agent.md">AI Agent &amp; MCP</a>. The in-browser panel is not an LLM chat and holds no model keys.
   </div>
   <div class="ref-actions">
     <a href="https://modelcontextprotocol.io/" target="_blank" class="ref-btn">
