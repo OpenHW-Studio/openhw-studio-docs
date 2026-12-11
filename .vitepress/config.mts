@@ -71,6 +71,7 @@ export default withMermaid(defineConfig({
           { text: 'Implementation Plan', link: '/architecture/implementation_plan' },
           { text: 'TS vs WASM Components', link: '/architecture/ts-vs-wasm-components' },
           { text: '3D Mechanical Twin (Future)', link: '/architecture/3d-mechanical-twin' },
+          { text: 'Native Build Systems (Future)', link: '/architecture/native-build-systems' },
           { text: 'ESP and STM32 Overview', link: '/esp and stm32' },
           { text: 'Display Worker', link: '/display worker' },
         ]
